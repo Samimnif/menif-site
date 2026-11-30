@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { splitId } from '../../i18n/ui';
+import { splitId, t } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages', (e) => !e.data.draft);
@@ -19,6 +19,12 @@ const { Content } = await render(entry);
 <Base lang={lang} title={slug === 'index' ? undefined : entry.data.title} description={entry.data.description} slug={slug === 'index' ? '' : slug}>
   <article>
     <h1>{entry.data.title}</h1>
+    {!entry.data.reviewed && (
+      <p class="notice">
+        {t(lang, 'translation.unreviewed')}{' '}
+        <a href={`/ar/${slug === 'index' ? '' : slug + '/'}`} hreflang="ar">{t(lang, 'translation.original')}</a>
+      </p>
+    )}
     <Content />
   </article>
 </Base>

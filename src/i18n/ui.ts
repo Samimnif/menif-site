@@ -2,7 +2,7 @@
 export const languages = {
   fr: { name: 'Français', dir: 'ltr' },
   en: { name: 'English', dir: 'ltr' },
-  // ar: { name: 'العربية', dir: 'rtl' },
+  ar: { name: 'العربية', dir: 'rtl' },
 } as const;
 
 export type Lang = keyof typeof languages;
@@ -16,6 +16,9 @@ export const ui = {
     'lang.switch': 'Langue',
     'translation.missing': "Cette page n'est pas encore traduite en français.",
     'footer.text': 'Famille Menif',
+    'translation.unreviewed': "Traduction de l'arabe, pas encore relue par la famille.",
+    'translation.original': 'Lire le texte original en arabe',
+    'sources': 'Sources',
   },
   en: {
     'site.title': 'The Menif Family',
@@ -24,6 +27,20 @@ export const ui = {
     'lang.switch': 'Language',
     'translation.missing': 'This page has not been translated into English yet.',
     'footer.text': 'The Menif Family',
+    'translation.unreviewed': 'Translated from Arabic; not yet reviewed by the family.',
+    'translation.original': 'Read the original Arabic text',
+    'sources': 'Sources',
+  },
+  ar: {
+    'site.title': 'آل المنيف',
+    'site.tagline': 'تاريخ عائلة آل المنيف وتراثها',
+    'nav.home': 'الرئيسية',
+    'lang.switch': 'اللغة',
+    'translation.missing': 'هذه الصفحة غير متوفرة بالعربية بعد.',
+    'footer.text': 'آل المنيف',
+    'translation.unreviewed': 'ترجمة لم تتم مراجعتها بعد.',
+    'translation.original': 'النص الأصلي',
+    'sources': 'المصادر',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

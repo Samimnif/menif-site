@@ -13,6 +13,8 @@ const pages = defineCollection({
     order: z.number().default(100), // position in the navigation menu
     navLabel: z.string().optional(), // shorter label for the menu
     draft: z.boolean().default(false),
+    // Set to true once a family member has checked a translation against the Arabic.
+    reviewed: z.boolean().default(true),
   }),
 });
 
