@@ -14,7 +14,7 @@ const { lang, title, description, slug = '' } = Astro.props;
 
 const all = await getCollection('pages', (e) => !e.data.draft);
 const nav = all
-  .filter((e) => splitId(e.id).lang === lang && splitId(e.id).slug !== 'index')
+  .filter((e) => e.data.nav && splitId(e.id).lang === lang && splitId(e.id).slug !== 'index')
   .sort((a, b) => a.data.order - b.data.order);
 
 // Which languages have this same page? Used for the switcher and hreflang tags.

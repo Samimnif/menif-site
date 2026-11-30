@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 // The same <page> filename in each language folder = the same page, translated.
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string().optional(),
     order: z.number().default(100), // position in the navigation menu
@@ -15,6 +15,16 @@ const pages = defineCollection({
     draft: z.boolean().default(false),
     // Set to true once a family member has checked a translation against the Arabic.
     reviewed: z.boolean().default(true),
+    // false = page is reachable by links but not listed in the top menu (e.g. sub-pages).
+    nav: z.boolean().default(true),
+    // true = show the photo gallery (src/data/photos.ts) after the page text.
+    gallery: z.boolean().default(false),
+    // Images shown after the page text. Paths are relative to the .md file,
+    // e.g. ../../../assets/photos/33.jpg. "covers" = small grid, "full" = full width.
+    figures: z
+      .array(z.object({ src: image(), caption: z.string(), alt: z.string().optional() }))
+      .default([]),
+    figureLayout: z.enum(['covers', 'full']).default('full'),
   }),
 });
 

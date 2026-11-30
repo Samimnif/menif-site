@@ -1,0 +1,42 @@
+---
+// Photo gallery grouped by monument. Thumbnails are resized at build time;
+// clicking one opens a larger version.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photoGroups } from '../data/photos';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const src = (id: number) => {
+  const f = files[`../assets/photos/${id}.jpg`];
+  if (!f) throw new Error(`Missing photo src/assets/photos/${id}.jpg`);
+  return f.default;
+};
+
+const groups = await Promise.all(
+  photoGroups.map(async (g) => ({
+    ...g,
+    photos: await Promise.all(
+      g.photos.map(async (p) => ({ ...p, img: src(p.id), large: await getImage({ src: src(p.id), width: 1280, format: 'webp' }) })),
+    ),
+  })),
+);
+---
+{groups.map((g) => (
+  <section class="gallery-group" id={g.anchor}>
+    <h2>{g.title[lang]}</h2>
+    <div class="gallery">
+      {g.photos.map((p) => (
+        <figure>
+          <a href={p.large.src}>
+            <Image src={p.img} alt={p.caption[lang]} width={400} format="webp" loading="lazy" />
+          </a>
+          <figcaption>{p.caption[lang]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+))}

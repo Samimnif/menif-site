@@ -43,3 +43,21 @@ blockquote { margin: 1.25rem 0; padding: .5rem 1rem; border-inline-start: 3px so
   header { gap: .5rem 1rem; justify-content: space-between; }
   nav { order: 3; flex-basis: 100%; gap: .5rem 1.25rem; }
 }
+
+/* Photo gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+.gallery figcaption { font-size: .85rem; color: var(--muted); line-height: 1.4; margin-top: .35rem; }
+.gallery-group { margin-top: 2.5rem; }
+
+/* Images placed in page text (book covers, the family tree scroll) */
+article p > img { display: block; margin: 1rem auto; border-radius: 4px; }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; align-items: start; }
+.covers img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
+.covers figure, .figures-full figure { margin: 0; }
+.covers figcaption, .figures-full figcaption { font-size: .85rem; color: var(--muted); line-height: 1.4; margin-top: .35rem; }
+.figures-full { display: grid; gap: 1.5rem; margin-top: 1.5rem; justify-items: center; }
+.figures-full img { max-width: 100%; height: auto; border-radius: 4px; }
+
+.poem-heading { text-align: center; font-weight: bold; color: var(--accent); margin-top: 1.5rem; }
