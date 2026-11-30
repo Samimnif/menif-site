@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { splitId } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (e) => !e.data.draft);
+  return pages.map((entry) => {
+    const { lang, slug } = splitId(entry.id);
+    // content/pages/fr/index.md becomes /fr/
+    return { params: { lang, slug: slug === 'index' ? undefined : slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { lang, slug } = splitId(entry.id);
+const { Content } = await render(entry);
+---
+<Base lang={lang} title={slug === 'index' ? undefined : entry.data.title} description={entry.data.description} slug={slug === 'index' ? '' : slug}>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,41 @@
+// Interface strings (menus, buttons, footer). Page content lives in src/content/pages/.
+export const languages = {
+  fr: { name: 'Français', dir: 'ltr' },
+  en: { name: 'English', dir: 'ltr' },
+  // ar: { name: 'العربية', dir: 'rtl' },
+} as const;
+
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'fr';
+
+export const ui = {
+  fr: {
+    'site.title': 'Famille Menif',
+    'site.tagline': 'Héritage et histoire de la famille Menif',
+    'nav.home': 'Accueil',
+    'lang.switch': 'Langue',
+    'translation.missing': "Cette page n'est pas encore traduite en français.",
+    'footer.text': 'Famille Menif',
+  },
+  en: {
+    'site.title': 'The Menif Family',
+    'site.tagline': 'Heritage and history of the Menif family',
+    'nav.home': 'Home',
+    'lang.switch': 'Language',
+    'translation.missing': 'This page has not been translated into English yet.',
+    'footer.text': 'The Menif Family',
+  },
+} satisfies Record<Lang, Record<string, string>>;
+
+export type UIKey = keyof (typeof ui)['fr'];
+
+export function t(lang: Lang, key: UIKey): string {
+  return ui[lang][key] ?? ui[defaultLang][key];
+}
+
+// "fr/history" -> { lang: 'fr', slug: 'history' }
+export function splitId(id: string) {
+  const [lang, ...rest] = id.split('/');
+  // Astro gives 'fr/index.md' the id 'fr', so an empty slug means the home page.
+  return { lang: lang as Lang, slug: rest.join('/') || 'index' };
+}

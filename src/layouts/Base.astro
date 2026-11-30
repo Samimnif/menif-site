@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import { languages, t, splitId, type Lang } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  slug?: string; // current page slug, '' for the home page
+}
+const { lang, title, description, slug = '' } = Astro.props;
+
+const all = await getCollection('pages', (e) => !e.data.draft);
+const nav = all
+  .filter((e) => splitId(e.id).lang === lang && splitId(e.id).slug !== 'index')
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Which languages have this same page? Used for the switcher and hreflang tags.
+const available = (Object.keys(languages) as Lang[]).filter(
+  (l) => slug === '' || all.some((e) => e.id === `${l}/${slug}`),
+);
+const urlFor = (l: Lang) => `/${l}/${slug ? slug + '/' : ''}`;
+const pageTitle = title ? `${title} | ${t(lang, 'site.title')}` : t(lang, 'site.title');
+---
+<!doctype html>
+<html lang={lang} dir={languages[lang].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t(lang, 'site.tagline')} />
+    {available.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(urlFor(l), Astro.site)} />
+    ))}
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`/${lang}/`}>{t(lang, 'site.title')}</a>
+      <nav>
+        <a href={`/${lang}/`}>{t(lang, 'nav.home')}</a>
+        {nav.map((e) => (
+          <a href={`/${lang}/${splitId(e.id).slug}/`} aria-current={splitId(e.id).slug === slug ? 'page' : undefined}>
+            {e.data.navLabel ?? e.data.title}
+          </a>
+        ))}
+      </nav>
+      <ul class="lang" aria-label={t(lang, 'lang.switch')}>
+        {(Object.keys(languages) as Lang[]).map((l) =>
+          available.includes(l) ? (
+            <li><a href={urlFor(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{languages[l].name}</a></li>
+          ) : (
+            <li><span title={t(l, 'translation.missing')}>{languages[l].name}</span></li>
+          ),
+        )}
+      </ul>
+    </header>
+    <main><slot /></main>
+    <footer>© {new Date().getFullYear()} {t(lang, 'footer.text')}</footer>
+  </body>
+</html>

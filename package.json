@@ -1,0 +1,14 @@
+{
+  "name": "menif-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:i18n && astro build",
+    "preview": "astro preview",
+    "check:i18n": "node scripts/check-translations.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}
