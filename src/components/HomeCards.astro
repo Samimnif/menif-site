@@ -1,0 +1,33 @@
+---
+// The four entry points on the home page.
+import { Image } from 'astro:assets';
+import history from '../assets/photos/75.jpg';
+import family from '../assets/photos/82.jpg';
+import photos from '../assets/photos/70.jpg';
+import name from '../assets/photos/49.jpg';
+import { t, type Lang } from '../i18n/ui';
+import { url } from '../i18n/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cards = [
+  { title: t(lang, 'nav.history'), text: t(lang, 'card.history'), slug: 'sfax', img: history },
+  { title: t(lang, 'nav.family'), text: t(lang, 'card.family'), slug: 'family-tree', img: family },
+  { title: lang === 'ar' ? 'صور' : 'Photos', text: t(lang, 'card.photos'), slug: 'photos', img: photos },
+  { title: t(lang, 'nav.name'), text: t(lang, 'card.name'), slug: 'language', img: name },
+];
+---
+<section class="cards" aria-label={t(lang, 'home.explore')}>
+  <h2>{t(lang, 'home.explore')}</h2>
+  <div class="card-grid">
+    {cards.map((c) => (
+      <a class="card" href={url(`/${lang}/${c.slug}/`)}>
+        <Image src={c.img} alt="" width={480} format="webp" loading="lazy" />
+        <span class="card-body">
+          <span class="card-title">{c.title}</span>
+          <span class="card-text">{c.text}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</section>
