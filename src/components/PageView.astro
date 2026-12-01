@@ -6,8 +6,6 @@ import Base from '../layouts/Base.astro';
 import Gallery from './Gallery.astro';
 import Figures from './Figures.astro';
 import Names from './Names.astro';
-import Hero from './Hero.astro';
-import HomeCards from './HomeCards.astro';
 import { splitId, t } from '../i18n/ui';
 import { url } from '../i18n/url';
 
@@ -19,9 +17,8 @@ const isHome = slug === 'index';
 const src = entry.data.translatedFrom;
 ---
 <Base lang={lang} title={isHome ? undefined : entry.data.title} description={entry.data.description} slug={isHome ? '' : slug} canonical={canonical}>
-  {isHome && <Hero slot="hero" lang={lang} />}
-  <article class:list={[isHome && 'home']}>
-    {!isHome && <h1>{entry.data.title}</h1>}
+  <article>
+    <h1>{entry.data.title}</h1>
     {!entry.data.reviewed && (
       <p class="notice">
         {t(lang, src === 'fr' ? 'translation.unreviewed.fr' : 'translation.unreviewed')}{' '}
@@ -35,5 +32,4 @@ const src = entry.data.translatedFrom;
     {entry.data.gallery && <Gallery lang={lang} />}
     {entry.data.names && <Names lang={lang} />}
   </article>
-  {isHome && <HomeCards lang={lang} />}
 </Base>
