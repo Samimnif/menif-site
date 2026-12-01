@@ -23,12 +23,17 @@ const { Content } = await render(entry);
 <Base lang={lang} title={slug === 'index' ? undefined : entry.data.title} description={entry.data.description} slug={slug === 'index' ? '' : slug}>
   <article>
     <h1>{entry.data.title}</h1>
-    {!entry.data.reviewed && (
-      <p class="notice">
-        {t(lang, 'translation.unreviewed')}{' '}
-        <a href={url(`/ar/${slug === 'index' ? '' : slug + '/'}`)} hreflang="ar">{t(lang, 'translation.original')}</a>
-      </p>
-    )}
+    {!entry.data.reviewed && (() => {
+      const src = entry.data.translatedFrom;
+      return (
+        <p class="notice">
+          {t(lang, src === 'fr' ? 'translation.unreviewed.fr' : 'translation.unreviewed')}{' '}
+          <a href={url(`/${src}/${slug === 'index' ? '' : slug + '/'}`)} hreflang={src}>
+            {t(lang, src === 'fr' ? 'translation.original.fr' : 'translation.original')}
+          </a>
+        </p>
+      );
+    })()}
     <Content />
     <Figures figures={entry.data.figures} layout={entry.data.figureLayout} />
     {entry.data.gallery && <Gallery lang={lang} />}

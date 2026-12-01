@@ -5,6 +5,7 @@ description: A list of Arabic first names and their meanings.
 order: 20
 names: true
 reviewed: false
+translatedFrom: fr
 section: name
 ---
 

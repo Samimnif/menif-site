@@ -15,6 +15,8 @@ const pages = defineCollection({
     draft: z.boolean().default(false),
     // Set to true once a family member has checked a translation against the Arabic.
     reviewed: z.boolean().default(true),
+    // Language the page was translated from (shown in the 'not yet reviewed' notice).
+    translatedFrom: z.enum(['ar', 'fr']).default('ar'),
     // Menu group this page appears under; leave out to show it directly in the top menu.
     section: z.enum(['history', 'family', 'name']).optional(),
     // false = page is reachable by links but not listed in the top menu (e.g. sub-pages).
