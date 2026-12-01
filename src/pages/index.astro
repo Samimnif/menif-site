@@ -1,5 +1,13 @@
 ---
+// The site root shows the home page in the default language (French) directly,
+// with no redirect. The canonical link tells search engines /fr/ is the main copy.
+import { getEntry } from 'astro:content';
+import PageView from '../components/PageView.astro';
+import { defaultLang } from '../i18n/ui';
 import { url } from '../i18n/url';
-// Root URL: send visitors to the default language.
-return Astro.redirect(url('/fr/'));
+
+// Astro gives src/content/pages/fr/index.md the id "fr".
+const entry = await getEntry('pages', defaultLang);
+if (!entry) throw new Error(`Missing home page src/content/pages/${defaultLang}/index.md`);
 ---
+<PageView entry={entry} canonical={url(`/${defaultLang}/`)} />

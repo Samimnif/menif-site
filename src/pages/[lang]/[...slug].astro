@@ -1,11 +1,7 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
-import Figures from '../../components/Figures.astro';
-import Names from '../../components/Names.astro';
-import { splitId, t } from '../../i18n/ui';
-import { url } from '../../i18n/url';
+import { getCollection } from 'astro:content';
+import PageView from '../../components/PageView.astro';
+import { splitId } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages', (e) => !e.data.draft);
@@ -17,26 +13,5 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { lang, slug } = splitId(entry.id);
-const { Content } = await render(entry);
 ---
-<Base lang={lang} title={slug === 'index' ? undefined : entry.data.title} description={entry.data.description} slug={slug === 'index' ? '' : slug}>
-  <article>
-    <h1>{entry.data.title}</h1>
-    {!entry.data.reviewed && (() => {
-      const src = entry.data.translatedFrom;
-      return (
-        <p class="notice">
-          {t(lang, src === 'fr' ? 'translation.unreviewed.fr' : 'translation.unreviewed')}{' '}
-          <a href={url(`/${src}/${slug === 'index' ? '' : slug + '/'}`)} hreflang={src}>
-            {t(lang, src === 'fr' ? 'translation.original.fr' : 'translation.original')}
-          </a>
-        </p>
-      );
-    })()}
-    <Content />
-    <Figures figures={entry.data.figures} layout={entry.data.figureLayout} />
-    {entry.data.gallery && <Gallery lang={lang} />}
-    {entry.data.names && <Names lang={lang} />}
-  </article>
-</Base>
+<PageView entry={entry} />
