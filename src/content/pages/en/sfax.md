@@ -4,6 +4,7 @@ navLabel: Sfax
 description: The Menif master builders and the monuments of Sfax they built and restored.
 order: 30
 reviewed: false
+section: history
 ---
 
 After the fall of al-Andalus in the sixteenth century, members of the Menif family settled in the city of Sfax, in Tunisia.

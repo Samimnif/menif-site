@@ -13,9 +13,18 @@ interface Props {
 const { lang, title, description, slug = '' } = Astro.props;
 
 const all = await getCollection('pages', (e) => !e.data.draft);
-const nav = all
+const navPages = all
   .filter((e) => e.data.nav && splitId(e.id).lang === lang && splitId(e.id).slug !== 'index')
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((e) => ({ slug: splitId(e.id).slug, label: e.data.navLabel ?? e.data.title, section: e.data.section }));
+
+// Top menu: Home, then one dropdown per section, then pages that have no section.
+const sectionKeys = ['history', 'family', 'name'] as const;
+const groups = sectionKeys
+  .map((key) => ({ key, label: t(lang, `nav.${key}`), pages: navPages.filter((p) => p.section === key) }))
+  .filter((g) => g.pages.length > 0);
+const topLevel = navPages.filter((p) => !p.section);
+const href = (s: string) => url(`/${lang}/${s}/`);
 
 // Which languages have this same page? Used for the switcher and hreflang tags.
 const available = (Object.keys(languages) as Lang[]).filter(
@@ -34,6 +43,8 @@ const pageTitle = title ? `${title} | ${t(lang, 'site.title')}` : t(lang, 'site.
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" />
+    {/* Without JavaScript the Menu button can't work, so always show the menu. */}
+    <noscript><style>.site-nav { display: block !important; } .menu-toggle { display: none !important; }</style></noscript>
     {available.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(urlFor(l), Astro.site)} />
     ))}
@@ -41,13 +52,28 @@ const pageTitle = title ? `${title} | ${t(lang, 'site.title')}` : t(lang, 'site.
   <body>
     <header>
       <a class="brand" href={url(`/${lang}/`)}>{t(lang, 'site.title')}</a>
-      <nav>
-        <a href={url(`/${lang}/`)}>{t(lang, 'nav.home')}</a>
-        {nav.map((e) => (
-          <a href={url(`/${lang}/${splitId(e.id).slug}/`)} aria-current={splitId(e.id).slug === slug ? 'page' : undefined}>
-            {e.data.navLabel ?? e.data.title}
-          </a>
-        ))}
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">☰</span> {t(lang, 'nav.menu')}
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <ul class="menu">
+          <li><a href={url(`/${lang}/`)} aria-current={slug === '' ? 'page' : undefined}>{t(lang, 'nav.home')}</a></li>
+          {groups.map((g) => (
+            <li>
+              <details class="dropdown">
+                <summary class={g.pages.some((p) => p.slug === slug) ? 'active' : undefined}>{g.label}</summary>
+                <ul>
+                  {g.pages.map((p) => (
+                    <li><a href={href(p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>{p.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+          {topLevel.map((p) => (
+            <li><a href={href(p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>{p.label}</a></li>
+          ))}
+        </ul>
       </nav>
       <ul class="lang" aria-label={t(lang, 'lang.switch')}>
         {(Object.keys(languages) as Lang[]).map((l) =>
@@ -60,6 +86,26 @@ const pageTitle = title ? `${title} | ${t(lang, 'site.title')}` : t(lang, 'site.
       </ul>
     </header>
     <main><slot /></main>
+    <script>
+      // Menu behaviour: one dropdown open at a time, close on outside click or Escape,
+      // and the Menu button that shows/hides the whole menu on small screens.
+      const header = document.querySelector('header')!;
+      const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const dropdowns = [...header.querySelectorAll<HTMLDetailsElement>('details.dropdown')];
+      toggle.addEventListener('click', () => {
+        const open = header.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      dropdowns.forEach((d) => d.addEventListener('toggle', () => {
+        if (d.open) dropdowns.forEach((o) => { if (o !== d) o.open = false; });
+      }));
+      document.addEventListener('click', (e) => {
+        if (!header.contains(e.target as Node)) dropdowns.forEach((d) => (d.open = false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') dropdowns.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+      });
+    </script>
     <footer>© {new Date().getFullYear()} {t(lang, 'footer.text')}</footer>
   </body>
 </html>

@@ -4,6 +4,7 @@ navLabel: Al-Andalus
 description: The Menif family in al-Andalus until its fall in the sixteenth century.
 order: 20
 reviewed: false
+section: history
 ---
 
 With the Muslim conquests and the migration of the Arab tribes, members of the Menif family moved to al-Andalus and settled there.

@@ -4,6 +4,8 @@ description: Le site de la famille Menif, pour relier ses membres et faire conna
 reviewed: false
 ---
 
+**Bienvenue au site de la famille MENIF**
+
 La famille Menif souhaite la bienvenue à ses chers visiteurs et vous souhaite un agréable séjour au fil de votre navigation sur ce site.
 
 Ce site a été créé pour maintenir le lien entre les membres de la famille Menif et pour faire connaître la famille.

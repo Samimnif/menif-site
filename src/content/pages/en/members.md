@@ -4,6 +4,7 @@ navLabel: Members
 description: Biographies of members of the Menif family.
 order: 50
 reviewed: false
+section: family
 ---
 
 ## Mohamed ben Ibrahim al-Menif

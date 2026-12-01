@@ -4,6 +4,7 @@ navLabel: Andalousie
 description: La famille Menif en Andalousie jusqu'à sa chute au XVIᵉ siècle.
 order: 20
 reviewed: false
+section: history
 ---
 
 Avec les conquêtes musulmanes et la migration des tribus arabes, des membres de la famille Menif s'installèrent en Andalousie.

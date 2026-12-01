@@ -3,6 +3,7 @@ title: آل منيف الأندلس
 navLabel: الأندلس
 description: آل منيف في الأندلس حتى سقوطها في القرن السادس عشر.
 order: 20
+section: history
 ---
 
 <!-- Source: https://www.menif.com/page2_page56_page45.htm (copied verbatim) -->

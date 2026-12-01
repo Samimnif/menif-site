@@ -13,6 +13,7 @@ figures:
     caption: Yaqout al-Hamawi, Mu'jam al-Buldan (Le dictionnaire des pays)
   - src: ../../../assets/photos/46.jpg
     caption: "Encyclopédie de la tribu des Bani Tamim : histoire, généalogies, personnalités"
+section: history
 ---
 
 Les ouvrages cités sur ce site :

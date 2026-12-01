@@ -7,6 +7,7 @@ reviewed: false
 figures:
   - src: ../../../assets/photos/33.jpg
     caption: The family tree of the Menif of Sfax (1319 AH / 1901)
+section: family
 ---
 
 The original is kept today in Sfax by a member of the Menif family. It is reproduced digitally on this site, together with a study by Ibrahim al-Menif.

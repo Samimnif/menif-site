@@ -7,6 +7,7 @@ reviewed: false
 figures:
   - src: ../../../assets/photos/33.jpg
     caption: L'arbre généalogique des Menif de Sfax (1319 H / 1901)
+section: family
 ---
 
 L'original se trouve aujourd'hui à Sfax, chez un membre de la famille Menif. Il est reproduit en version numérique sur ce site, accompagné d'une étude réalisée par Ibrahim al-Menif.

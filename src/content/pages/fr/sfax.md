@@ -4,6 +4,7 @@ navLabel: Sfax
 description: Les maîtres bâtisseurs de la famille Menif et les monuments de Sfax qu'ils ont construits et restaurés.
 order: 30
 reviewed: false
+section: history
 ---
 
 Après la chute de l'Andalousie au XVIᵉ siècle, des membres de la famille Menif s'installèrent à Sfax, en Tunisie.

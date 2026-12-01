@@ -4,6 +4,7 @@ navLabel: Branches
 description: The families descended from the Al Menif, including the Trifa family.
 order: 60
 reviewed: false
+section: family
 ---
 
 In the name of God, the Most Gracious, the Most Merciful.

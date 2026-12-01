@@ -3,13 +3,14 @@ title: Origines
 description: Les origines de la famille Menif dans la péninsule Arabique.
 order: 10
 reviewed: false
+section: history
 ---
 
 ## Le nom
 
 <!-- Source: https://www.menif.com/francais.htm (the only French text on the old site) -->
 
-Le nom « Menif », d'origine arabe, signifie : élevé, haut, qui s'élève. Il est transcrit en français :
+Le nom « menif », d'origine arabe, a pour sens : élevé, haut, montant. Il est transcrit en français :
 
 Menif, Mennif, Mnif, M'nif, Mounif, Munif
 

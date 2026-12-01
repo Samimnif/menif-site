@@ -9,9 +9,8 @@
 body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.7; }
 header { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
 .brand { font-size: 1.3rem; font-weight: bold; color: var(--fg); text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; flex: 1; }
-nav a, .lang a { color: var(--muted); text-decoration: none; }
-nav a[aria-current], .lang a[aria-current] { color: var(--accent); font-weight: bold; }
+.lang a { color: var(--muted); text-decoration: none; }
+.lang a[aria-current] { color: var(--accent); font-weight: bold; }
 .lang { display: flex; gap: .75rem; list-style: none; margin: 0; padding: 0; font-size: .9rem; }
 .lang span { color: var(--line); cursor: not-allowed; }
 main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
@@ -38,12 +37,6 @@ blockquote { margin: 1.25rem 0; padding: .5rem 1rem; border-inline-start: 3px so
 .translation { font-style: italic; color: var(--muted); }
 .translation p { display: block; }
 
-/* Phones: menu gets its own full-width row under the site name and languages. */
-@media (max-width: 40rem) {
-  header { gap: .5rem 1rem; justify-content: space-between; }
-  nav { order: 3; flex-basis: 100%; gap: .5rem 1.25rem; }
-}
-
 /* Photo gallery */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
 .gallery figure { margin: 0; }
@@ -61,3 +54,50 @@ article p > img { display: block; margin: 1rem auto; border-radius: 4px; }
 .figures-full img { max-width: 100%; height: auto; border-radius: 4px; }
 
 .poem-heading { text-align: center; font-weight: bold; color: var(--accent); margin-top: 1.5rem; }
+
+/* First-names list */
+.az { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: 1.5rem 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 6px; font-weight: bold; }
+.az a { text-decoration: none; }
+.names { padding-inline-start: 1.25rem; }
+.names li { margin: .2rem 0; line-height: 1.5; overflow-wrap: anywhere; }
+.names-letter h2 { border-bottom: 1px solid var(--line); padding-bottom: .25rem; scroll-margin-top: 1rem; }
+.names-letter h3 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* ---- Site menu: Home · History ▾ · Family ▾ · The name ▾ · Photos · Contact ---- */
+header { position: relative; z-index: 10; background: var(--bg); }
+.site-nav { flex: 1; }
+.menu, .menu ul { list-style: none; margin: 0; padding: 0; }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.menu a, .menu summary { color: var(--muted); text-decoration: none; cursor: pointer; padding: .25rem 0; display: inline-block; }
+.menu a:hover, .menu summary:hover { color: var(--fg); }
+.menu a[aria-current], .menu summary.active { color: var(--accent); font-weight: bold; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: '▾'; font-size: .75em; margin-inline-start: .3em; }
+.dropdown { position: relative; }
+.dropdown > ul {
+  position: absolute; inset-inline-start: -1rem; top: calc(100% + .4rem); min-width: 13rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .12); padding: .4rem 0;
+}
+.dropdown > ul a { display: block; padding: .45rem 1rem; }
+.dropdown > ul a:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+.menu-toggle { display: none; }
+
+/* Phones and narrow windows: the menu folds behind a "Menu" button. */
+@media (max-width: 48rem) {
+  header { justify-content: space-between; gap: .5rem 1rem; }
+  .menu-toggle {
+    display: inline-flex; gap: .4rem; align-items: center; order: 1; margin-inline-start: auto;
+    font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; cursor: pointer;
+  }
+  .lang { order: 2; flex-basis: 100%; font-size: .85rem; }
+  .brand { order: 0; }
+  .site-nav { order: 3; flex-basis: 100%; display: none; }
+  header.menu-open .site-nav { display: block; }
+  .menu { flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--line); padding-top: .5rem; }
+  .menu > li { border-bottom: 1px solid var(--line); }
+  .menu a, .menu summary { display: block; padding: .6rem 0; }
+  .dropdown > ul { position: static; border: 0; box-shadow: none; padding: 0 0 .5rem; min-width: 0; }
+  .dropdown > ul a { padding: .45rem 1.25rem; }
+}

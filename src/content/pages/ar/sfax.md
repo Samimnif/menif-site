@@ -3,6 +3,7 @@ title: آل منيف صفاقس
 navLabel: صفاقس
 description: معلمو البناء من آل منيف ومعالم مدينة صفاقس التي شيدوها وجددوها.
 order: 30
+section: history
 ---
 
 <!-- Source: https://www.menif.com/page2_page56_page46.htm (copied verbatim; verse laid out in two half-lines) -->

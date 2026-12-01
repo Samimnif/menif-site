@@ -13,6 +13,7 @@ figures:
     caption: Yaqut al-Hamawi, Mu'jam al-Buldan (Dictionary of Countries)
   - src: ../../../assets/photos/46.jpg
     caption: "Encyclopedia of the Bani Tamim tribe: its history, genealogies and notable figures"
+section: history
 ---
 
 The works cited on this site:

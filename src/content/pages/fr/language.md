@@ -4,6 +4,7 @@ navLabel: Langue
 description: Le sens du mot « munif » dans les dictionnaires classiques de la langue arabe.
 order: 15
 reviewed: false
+section: name
 ---
 
 Le sens du mot « munif » se trouve dans de nombreux ouvrages de référence de la langue arabe. Parmi d'autres, nous en citons trois : *Mu'jam al-Buldan*, *al-'Ubab al-Zakhir* et *Taj al-'Arous min Jawahir al-Qamous*.

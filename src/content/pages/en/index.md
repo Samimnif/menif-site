@@ -4,6 +4,8 @@ description: The Menif family website, to connect its members and share its hist
 reviewed: false
 ---
 
+**Welcome to the website of the MENIF family**
+
 The Menif family welcomes its honoured visitors and wishes you a pleasant stay as you browse this site.
 
 This site was founded to keep the members of the Menif family in touch and to make the family known.

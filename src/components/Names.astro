@@ -1,0 +1,33 @@
+---
+// The list of Arabic first names and their meanings (src/data/prenoms.json),
+// copied from www.menif.com/francais_prenoms.htm. Meanings exist in French and English.
+// To add a name: add { "name": "...", "fr": "...", "en": "..." } under its letter, in "m" or "f".
+import names from '../data/prenoms.json';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const key = lang === 'en' ? 'en' : 'fr';
+const label = {
+  m: { fr: 'Masculin', en: 'Male', ar: 'أسماء الذكور' },
+  f: { fr: 'Féminin', en: 'Female', ar: 'أسماء الإناث' },
+} as const;
+---
+<nav class="az" aria-label="A–Z">
+  {names.map((L) => <a href={`#${L.letter}`}>{L.letter}</a>)}
+</nav>
+{names.map((L) => (
+  <section class="names-letter" id={L.letter}>
+    <h2>{L.letter}</h2>
+    {(['m', 'f'] as const).map((g) => L[g].length > 0 && (
+      <>
+        <h3>{label[g][lang]}</h3>
+        <ul class="names">
+          {L[g].map((e) => (
+            <li><strong lang="fr">{e.name}</strong>{e[key] && <> — {e[key]}</>}</li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+))}

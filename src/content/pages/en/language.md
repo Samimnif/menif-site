@@ -4,6 +4,7 @@ navLabel: Language
 description: The meaning of the word "munif" in the classical dictionaries of the Arabic language.
 order: 15
 reviewed: false
+section: name
 ---
 
 The meaning of the word "munif" can be found in many reference works on the Arabic language. Among others, we cite three: *Mu'jam al-Buldan*, *al-'Ubab al-Zakhir* and *Taj al-'Arus min Jawahir al-Qamus*.

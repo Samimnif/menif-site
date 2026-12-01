@@ -2,6 +2,7 @@
 title: اصول
 description: أصول آل منيف في الجزيرة العربية.
 order: 10
+section: history
 ---
 
 <!-- Source: https://www.menif.com/page2_page56.htm (copied verbatim; the ";" separators became a list) -->

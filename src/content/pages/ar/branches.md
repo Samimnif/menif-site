@@ -2,6 +2,7 @@
 title: فروع من ال منيف
 description: العائلات التي تفرعت عن آل منيف، ومنها عائلة طريفة.
 order: 60
+section: family
 ---
 
 <!-- Source: https://www.menif.com/personnagesdelafamille.htm (copied verbatim; only layout added) -->

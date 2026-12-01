@@ -4,6 +4,7 @@ navLabel: Branches
 description: Les familles issues des Al Menif, dont la famille Trifa.
 order: 60
 reviewed: false
+section: family
 ---
 
 Au nom de Dieu, le Clément, le Miséricordieux.

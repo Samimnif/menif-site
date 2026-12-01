@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import Figures from '../../components/Figures.astro';
+import Names from '../../components/Names.astro';
 import { splitId, t } from '../../i18n/ui';
 import { url } from '../../i18n/url';
 
@@ -31,5 +32,6 @@ const { Content } = await render(entry);
     <Content />
     <Figures figures={entry.data.figures} layout={entry.data.figureLayout} />
     {entry.data.gallery && <Gallery lang={lang} />}
+    {entry.data.names && <Names lang={lang} />}
   </article>
 </Base>

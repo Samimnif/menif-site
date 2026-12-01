@@ -2,6 +2,7 @@
 title: افراد
 description: سير أفراد من آل منيف.
 order: 50
+section: family
 ---
 
 <!-- Source: https://www.menif.com/page2_page76.htm (copied verbatim; only layout added) -->

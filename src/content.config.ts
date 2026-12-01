@@ -15,10 +15,14 @@ const pages = defineCollection({
     draft: z.boolean().default(false),
     // Set to true once a family member has checked a translation against the Arabic.
     reviewed: z.boolean().default(true),
+    // Menu group this page appears under; leave out to show it directly in the top menu.
+    section: z.enum(['history', 'family', 'name']).optional(),
     // false = page is reachable by links but not listed in the top menu (e.g. sub-pages).
     nav: z.boolean().default(true),
     // true = show the photo gallery (src/data/photos.ts) after the page text.
     gallery: z.boolean().default(false),
+    // true = show the list of first names (src/data/prenoms.json) after the page text.
+    names: z.boolean().default(false),
     // Images shown after the page text. Paths are relative to the .md file,
     // e.g. ../../../assets/photos/33.jpg. "covers" = small grid, "full" = full width.
     figures: z

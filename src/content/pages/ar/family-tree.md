@@ -6,6 +6,7 @@ order: 40
 figures:
   - src: ../../../assets/photos/33.jpg
     caption: شجرة نسب آل منيف بصفاقس (1319هـ / 1901م)
+section: family
 ---
 
 <!-- Source: https://www.menif.com/page2_page44.htm and page26.htm (copied verbatim; only layout added) -->
